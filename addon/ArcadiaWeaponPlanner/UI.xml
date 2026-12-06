@@ -466,7 +466,7 @@
               <OnClick>AWP.UndoCurrent()</OnClick>
             </Scripts>
           </Button>
-          <Frame name="AWPList" enableMouse="true">
+          <Frame name="AWPList" enableMouse="false">
             <Size>
               <AbsDimension x="278" y="398"/>
             </Size>

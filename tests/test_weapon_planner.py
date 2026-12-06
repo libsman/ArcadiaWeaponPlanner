@@ -13,6 +13,11 @@ class PlannerTests(unittest.TestCase):
    self.assertIsNotNone(dim,tip.attrib['name']+' inherits parent dimensions on movement')
    self.assertGreater(float(dim.attrib['x']),0)
    self.assertGreater(float(dim.attrib['y']),0)
+ def test_catalog_background_does_not_intercept_row_clicks(self):
+  import xml.etree.ElementTree as ET
+  root=ET.parse(ROOT/'UI.xml').getroot()
+  frame=next(f for f in root.iter() if f.get('name')=='AWPList')
+  self.assertEqual(frame.get('enableMouse'),'false')
  def setUp(self):
   self.lua=LuaRuntime(unpack_returned_tuples=True)
   self.lua.execute((ROOT/"Core.lua").read_bytes())

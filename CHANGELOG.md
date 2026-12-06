@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1
+- Fixed item and favorite selection being blocked by the catalogue background.
+- Preserved scrolling, page navigation and selection after reopening the planner.
+
 ## 1.2.0
 - Fixed missing editor and comparison previews when personal effectiveness is ignored and the client omits the total-effectiveness tooltip row.
 - Added companion damage, companion attack speed and cooldown speed rate to the corruption attribute selection.

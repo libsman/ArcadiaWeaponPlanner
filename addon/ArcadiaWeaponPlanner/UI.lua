@@ -152,6 +152,7 @@ function P.Render()
 end
 function P.Show()if AWPWindow:IsVisible() then AWPWindow:Hide() else AWPWindow:Show() end end
 function P.OnShow()
+ AWPList:SetMouseEnable(false) -- Decorative background must not swallow row clicks.
  if AWPComparison then AWPComparison:Hide() end
  if AWPEditor then AWPEditor:Show() end
  if P.InstallImportHook then P.InstallImportHook() end
