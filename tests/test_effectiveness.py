@@ -46,3 +46,26 @@ class EffectivenessTests(unittest.TestCase):
   self.lua.execute("TestTextLeft1=nil;hidden=false;result=AWP.PreviewTooltip(tip,c,{})")
   self.assertFalse(g.result)
   self.assertTrue(g.hidden)
+
+ def test_missing_summary_uses_native_reference_ratio(self):
+  for factor in [1,1.378,1.7914]:
+   with self.subTest(factor=factor):
+    self.lua.execute("factor="+str(factor))
+    self.lua.execute("""
+     TEXT=function(k) if k=='SYS_WEAREQTYPE_762' then return '% Final damage' elseif k=='SYS_WEAREQTYPE_730' then return '% Effectiveness' else return 'Absolute effectiveness' end end
+     function line(t)return {IsVisible=function()return true end,GetText=function()return t end} end
+     calls={};AWP.ConfigLink=function(c,e)calls[#calls+1]=c;return c end
+     tip={GetName=function()return 'Test' end,SetItemDB=function()end,Hide=function()hidden=true end,SetHyperLink=function(s,c)
+      TestTextLeft1=nil;TestTextLeft2=nil
+      if c.ids[1]==762 and c.ids[2]==730 and c.values[1]==100 then
+       TestTextLeft1=line('|Hskilltip:x|h+120% Effectiveness|h')
+       TestTextLeft2=line('+'..tostring(120*factor)..'% Final damage')
+      end
+     end}
+     c={item=1,ids={764,730,762,197},values={3,15,7.2,-.1}}
+     AWP_Settings={personalEffectiveness=false};result=AWP.PreviewTooltip(tip,c,{})
+    """)
+    g=self.lua.globals();self.assertTrue(g.result)
+    self.assertAlmostEqual(g.calls[len(g.calls)]['values'][1],3/factor)
+    self.assertEqual(g.calls[len(g.calls)]['values'][2],15)
+    self.assertEqual(g.c['values'][1],3)

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0
+- Fixed missing editor and comparison previews when personal effectiveness is ignored and the client omits the total-effectiveness tooltip row.
+- Added companion damage, companion attack speed and cooldown speed rate to the corruption attribute selection.
+- Added critical ratings and bonuses, physical/magical damage percentages, endurance rating, tenacity and resolve.
+- Maximum companion rolls now match a confirmed maximized two-handed reference item, including the native overdurability modifier.
+- New attributes use the game's own localized names and native tooltips in all supported client languages.
+- Added regression coverage for maximum rolls, weapon factors and the reference item import.
+
 ## 1.1.0
 - Include or ignore personal corruption effectiveness using a native checkbox above the preview. Include is the default; the choice persists across UI reloads.
 - Update editor and both comparison previews when character effectiveness changes.

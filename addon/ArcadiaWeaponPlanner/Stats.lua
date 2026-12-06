@@ -25,6 +25,13 @@ for _,id in ipairs({139,140,141,214,215,216}) do add(id,12,'utility') end
 for _,id in ipairs({260,261,262}) do add(id,30,'utility','resource') end
 add(33,8,'utility');add(703,40,'utility');add(169,12,'utility');add(24,3.2,'utility')
 add(210,10,'utility');add(211,20,'utility');add(230,80,'utility');add(144,4.8,'utility');add(149,6,'utility');add(150,1000,'utility');add(151,12,'utility');add(175,32,'utility')
+-- Verified additions: official corruption wiki (2026-12-06), plus the owner's
+-- maximized Fracture Curse payload: pet speed -14.4 / pet damage +14.4,
+-- divided by its 1.5 two-handed factor. Native tooltip supplies localization.
+add(732,9.6,'attack');add(733,-9.6,'speed');add(728,-4.8,'speed')
+add(18,9000,'damage');add(19,4.8,'damage');add(20,9000,'damage');add(21,4.8,'damage')
+add(173,2.4,'damage');add(192,4.8,'damage')
+add(22,800,'survival');add(182,1000,'survival');add(183,1000,'survival')
 function AWP.Stat(id) for _,s in ipairs(AWP.Stats) do if s.id==id then return s end end end
 function AWP.MaxRoll(id,weapon)
  local s=AWP.Stat(id)

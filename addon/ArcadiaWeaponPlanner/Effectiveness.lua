@@ -6,7 +6,7 @@ function P.RegisterSettings()
  if type(AWP_Settings.personalEffectiveness)~='boolean' then AWP_Settings.personalEffectiveness=true end
  SaveVariables('AWP_Settings')
 end
-local function clean(s)return (tostring(s or ''):gsub('|c%x%x%x%x%x%x%x%x',''):gsub('|r',''))end
+local function clean(s)return (tostring(s or ''):gsub('|H.-|h(.-)|h','%1'):gsub('|[co]%x%x%x%x%x%x%x%x',''):gsub('|r',''):gsub('^%s+',''):gsub('%s+$',''))end
 function P.EffectivenessNumber(s)
  local n=tonumber((clean(s):gsub(',','.')):match('([%d%.]+)%s*%%'))
  if n and n>0 and n<100000 then return n/100 end
@@ -21,6 +21,28 @@ local function personal(frame)
   end
  end
 end
+-- Some client tooltip modes omit the total-effectiveness row. Measure the
+-- native scaling instead: identical raw rolls for final damage and effectiveness.
+-- Both share item/tier/power scaling; only final damage gets personal effectiveness.
+local function referenceFactor(frame)
+ local reference={item=1210871,plus=20,tier=6,ids={762,730,0,0},values={100,100,0,0}}
+ local link=P.ConfigLink(reference)
+ if not link then return end
+ frame:SetItemDB(reference.item);frame:SetHyperLink(link)
+ local damageLabel=clean(TEXT('SYS_WEAREQTYPE_762')):gsub('^%% *','')
+ local effectLabel=clean(TEXT('SYS_WEAREQTYPE_730')):gsub('^%% *','')
+ local damage,effect
+ for i=1,100 do
+  local line=_G[frame:GetName()..'TextLeft'..i]
+  if line and line:IsVisible() then
+   local text=clean(line:GetText())
+   local name=text:match('^%+?[%d%.,]+%%%s*(.-)$')
+   if name==damageLabel then damage=P.EffectivenessNumber(text)
+   elseif name==effectLabel then effect=P.EffectivenessNumber(text) end
+  end
+ end
+ if damage and effect and effect>0 then return damage/effect end
+end
 function P.WithoutPersonalEffectiveness(c,factor)
  local result=P.CopyConfig(c)
  for i=1,4 do
@@ -34,7 +56,7 @@ function P.PreviewTooltip(frame,c,extras,link)
  if not link then return false end
  frame:SetItemDB(c.item);frame:SetHyperLink(link)
  if not AWP_Settings or AWP_Settings.personalEffectiveness~=false then return true end
- local factor=personal(frame)
+ local factor=personal(frame) or referenceFactor(frame)
  if not factor then frame:Hide();return false end
  local neutral=P.ConfigLink(P.WithoutPersonalEffectiveness(c,factor),extras)
  if not neutral then frame:Hide();return false end

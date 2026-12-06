@@ -24,6 +24,25 @@ class PlannerTests(unittest.TestCase):
   self.assertEqual(self.p.MaxRoll(730,self.lua.table_from({'factor':.875})),8.75)
   self.assertEqual(self.p.MaxRoll(764,self.lua.table_from({'factor':1})),2)
   self.assertAlmostEqual(self.p.MaxRoll(762,self.lua.table_from({'factor':1.5})),7.2)
+ def test_added_verified_corruption_maxima(self):
+  self.lua.execute((ROOT/'Stats.lua').read_bytes())
+  self.lua.execute((ROOT/'Categories.lua').read_bytes())
+  expected={732:9.6,733:-9.6,728:-4.8,18:9000,19:4.8,20:9000,21:4.8,173:2.4,192:4.8,22:800,182:1000,183:1000}
+  for id,value in expected.items():
+   self.assertAlmostEqual(self.p.MaxRoll(id,self.lua.table_from({'factor':1})),value)
+   self.assertAlmostEqual(self.p.MaxRoll(id,self.lua.table_from({'factor':1.5})),value*1.5)
+   self.assertAlmostEqual(self.p.MaxRoll(id,self.lua.table_from({'factor':1.35})),value*1.35)
+   self.assertEqual(self.p.PenaltyRoll(id),.1 if value<0 else -.1)
+  for group,id in [('attack',732),('speed',733),('speed',728),('damage',18),('survival',22)]:
+   self.assertIn(id,list(self.p.GroupIDs(group).values()))
+ def test_maxed_pet_reference_payload(self):
+  self.lua.execute((ROOT/'Stats.lua').read_bytes())
+  self.lua.execute((ROOT/'Import.lua').read_bytes())
+  self.lua.execute((ROOT/'Catalog.lua').read_bytes())
+  self.lua.execute((ROOT/'Favorites.lua').read_bytes())
+  link='|Hitem:1279f7 10002 40140a65 ebc4ebce ebc8ebd5 ebb9ebc3 81315 812b2 812b8 81291 2ea5e 1944 1279f7 dd02dc02da021b01666666c166666641000070410000c0c000|h|cffffd700[Frakturfluch +20]|r|h'
+  c=self.p.DecodeItem(link)
+  for slot in [1,2]:self.assertAlmostEqual(c['values'][slot],self.p.MaxRoll(c.ids[slot],self.p.Item(c.item)),places=5)
  def test_combined_filters(self):
   w=self.lua.table_from({'id':1210893,'kind':22,'quality':9,'name':'Hieb der Leere'})
   self.assertTrue(self.p.Matches(w,'leere',22,9))
