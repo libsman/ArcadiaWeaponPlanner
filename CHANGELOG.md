@@ -1,3 +1,9 @@
+## 1.2.2
+
+- Correct cooldown-speed maximum rolls to the current post-nerf values (4.5 base on two-handed equipment).
+- Allow a negative fourth roll from the same category as a positive roll; identical attributes remain excluded.
+- Preserve existing favorites and imported values.
+
 # Changelog
 
 ## 1.2.1

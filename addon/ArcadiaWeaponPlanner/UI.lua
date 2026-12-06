@@ -81,7 +81,7 @@ function P.Allowed(id,slot)
  if id==0 then return true end
  local s=P.Stat(id)
  for i=1,4 do if i~=slot then
-  local other=P.Stat(P.ids[i]);if P.ids[i]==id or (s and other and s.family=='attack' and other.family=='attack') then return false end
+  local other=P.Stat(P.ids[i]);if P.ids[i]==id or (slot~=4 and i~=4 and s and other and s.family=='attack' and other.family=='attack') then return false end
  end end
  return true
 end

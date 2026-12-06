@@ -8,7 +8,7 @@ Search equipment, preview tier and upgrade levels, choose corruption attributes,
 
 ## Install
 
-1. Download **ArcadiaWeaponPlanner-1.0.0.zip** from [Releases](https://github.com/libsman/ArcadiaWeaponPlanner/releases/latest).
+1. Download the latest **ArcadiaWeaponPlanner ZIP** from [Releases](https://github.com/libsman/ArcadiaWeaponPlanner/releases/latest).
 2. Extract the `ArcadiaWeaponPlanner` folder into your game's `Interface/AddOns` directory.
 3. Reload the UI or restart the game. Type **`/awp`** to open the planner.
 
@@ -32,7 +32,7 @@ For comparisons of the same item type, both sides use the imported runes and add
 
 The catalogue contains **78 supported items**: 75 Shattered Grove level-106 records and three supported world-boss items (IDs 1210371, 1220155 and 1220156). It is a curated catalogue, not a search of every item in the game.
 
-Base-roll factors: one-handed **1.0**, two-handed **1.5**, instruments **1.35**, and the three world-boss items **0.875**. Instrument factor 1.35 is the planner's configured assumption. Tier, overdurability and character corruption modifiers are applied by the native tooltip, not multiplied into the raw roll a second time.
+Base-roll factors: one-handed **1.0**, two-handed **1.5**, instruments **1.35**, and the three world-boss items **0.875**. Instrument factor 1.35 is the planner's configured assumption. Tier, Corruption Power and character corruption modifiers are applied by the native tooltip, not multiplied into the raw roll a second time.
 
 Stat-range reference: [official Corruption System wiki](https://chroniclesofarcadia.com/en/wiki/equipment/corruption-system). Current haste and final physical-damage attributes are maintained separately from legacy wiki labels. Server patches may require data updates; custom base values remain available.
 

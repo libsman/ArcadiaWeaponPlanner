@@ -32,7 +32,7 @@ class PlannerTests(unittest.TestCase):
  def test_added_verified_corruption_maxima(self):
   self.lua.execute((ROOT/'Stats.lua').read_bytes())
   self.lua.execute((ROOT/'Categories.lua').read_bytes())
-  expected={732:9.6,733:-9.6,728:-4.8,18:9000,19:4.8,20:9000,21:4.8,173:2.4,192:4.8,22:800,182:1000,183:1000}
+  expected={732:9.6,733:-9.6,728:-3,18:9000,19:4.8,20:9000,21:4.8,173:2.4,192:4.8,22:800,182:1000,183:1000}
   for id,value in expected.items():
    self.assertAlmostEqual(self.p.MaxRoll(id,self.lua.table_from({'factor':1})),value)
    self.assertAlmostEqual(self.p.MaxRoll(id,self.lua.table_from({'factor':1.5})),value*1.5)
@@ -40,6 +40,21 @@ class PlannerTests(unittest.TestCase):
    self.assertEqual(self.p.PenaltyRoll(id),.1 if value<0 else -.1)
   for group,id in [('attack',732),('speed',733),('speed',728),('damage',18),('survival',22)]:
    self.assertIn(id,list(self.p.GroupIDs(group).values()))
+ def test_cooldown_maximum_matches_live_twohand_roll(self):
+  self.lua.execute((ROOT/'Stats.lua').read_bytes())
+  self.assertAlmostEqual(self.p.MaxRoll(728,self.lua.table_from({'factor':1.5})),-4.5)
+ def test_negative_slot_only_blocks_exact_stat(self):
+  self.lua.execute((ROOT/'Stats.lua').read_bytes())
+  for f in sorted((ROOT/'Locales').glob('*.lua')):self.lua.execute(f.read_bytes())
+  self.lua.execute("GetLanguage=function()return 'DE' end;SlashCmdList={}")
+  self.lua.execute((ROOT/'UI.lua').read_bytes())
+  self.lua.execute("AWP.ids={134,730,764,171}")
+  self.assertTrue(self.p.Allowed(171,4))
+  self.assertTrue(self.p.Allowed(134,1))
+  self.assertFalse(self.p.Allowed(134,4))
+  self.assertFalse(self.p.Allowed(171,3))
+  self.lua.execute("AWP.ids={134,730,764,197}")
+  self.assertFalse(self.p.Allowed(171,3))
  def test_maxed_pet_reference_payload(self):
   self.lua.execute((ROOT/'Stats.lua').read_bytes())
   self.lua.execute((ROOT/'Import.lua').read_bytes())
